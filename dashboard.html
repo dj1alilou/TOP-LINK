@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PanneLink — Tableau de bord Technicien</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <!-- ========== LOGIN SCREEN ========== -->
+  <div id="loginScreen" class="login-screen active">
+    <div class="login-bg"></div>
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-icon">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-9-9 9 9 0 0 1 9-9 9 9 0 0 1 9 9z"></path><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+        </div>
+        <div class="brand-text">PanneLink <span class="tech-badge">Technicien</span></div>
+      </div>
+      <h2 class="login-title">Connexion Technicien</h2>
+      <p class="login-subtitle">Gérez les signalements de pannes et suivez les interventions</p>
+      <div class="form-group">
+        <label class="form-label">Identifiant Technicien</label>
+        <input type="text" id="techId" class="form-input" placeholder="Ex: tech1, tech2, tech3">
+        <div class="form-hint">Comptes démo : <code>tech1</code>, <code>tech2</code>, <code>tech3</code></div>
+      </div>
+      <button class="btn btn-primary btn-block" id="btnLogin">
+        <svg class="btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="8"></line></svg>
+        Se connecter
+      </button>
+    </div>
+  </div>
+
+  <!-- ========== DASHBOARD LAYOUT ========== -->
+  <div id="dashboardLayout" class="dashboard-layout hidden">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-circle" id="btnSidebarToggle">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="app-brand">
+          <div class="brand-icon-sm">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-9-9 9 9 0 0 1 9-9 9 9 0 0 1 9 9z"></path><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+          </div>
+          <div class="brand-text-sm">PanneLink <span>Tech</span></div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="theme-toggle">
+          <button class="btn btn-ghost btn-circle" id="btnTheme" title="Changer le thème">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          </button>
+          <span class="text-sm text-muted">Mode sombre</span>
+        </div>
+        <div class="user-profile-topbar">
+          <div class="avatar-sm" id="userAvatarTop">AT</div>
+          <div class="user-info-top">
+            <div class="user-name-top" id="userNameTop">Technicien</div>
+            <div class="user-role-top" id="userRoleTop">—</div>
+          </div>
+          <button class="btn btn-ghost btn-circle" id="btnLogoutTop" title="Déconnexion">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="nav">
+        <button class="nav-item active" data-view="overview">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          <span class="nav-label">Vue d'ensemble</span>
+          <span class="nav-badge" id="navBadgeOverview">0</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="3" x2="21" y2="3"></line><line x1="8" y1="21" x2="21" y2="21"></line><line x1="3" y1="8" x2="3" y2="21"></line><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+          <span class="nav-label">Signalements</span>
+          <span class="nav-badge" id="navBadgeReports">0</span>
+        </button>
+        <button class="nav-item" data-view="assignments">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="nav-label">Assignations</span>
+        </button>
+        <button class="nav-item" data-view="technicians">
+          <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span class="nav-label">Équipe technique</span>
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn btn-ghost btn-block" id="btnLogoutSidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+          <span>Déconnexion</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Page Header -->
+      <header class="page-header">
+        <div class="page-header-content">
+          <h1 id="pageTitle">Vue d'ensemble</h1>
+          <p id="pageSubtitle">Gérez vos signalements et interventions</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn btn-ghost" id="btnRefreshPage">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"></path><path d="M23 20v-6h-6"></path><path d="M20.49 9A9 9 0 0 0 5.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 0 1 3.51 15"></path></svg>
+            Actualiser
+          </button>
+          <button class="btn btn-primary" id="btnExportPage">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Export CSV
+          </button>
+        </div>
+      </header>
+
+      <!-- ========== OVERVIEW VIEW ========== -->
+      <section id="viewOverview" class="view active">
+        <!-- Stats Row -->
+        <div class="stats-grid">
+          <div class="stat-card stat-primary">
+            <div class="stat-content">
+              <div class="stat-label">Total Signalements</div>
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-trend"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg> +12% ce mois</div>
+            </div>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+          </div>
+          <div class="stat-card stat-warning">
+            <div class="stat-content">
+              <div class="stat-label">En attente</div>
+              <div class="stat-value" id="statReceived">0</div>
+              <div class="stat-trend danger"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> Non traité</div>
+            </div>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+          </div>
+          <div class="stat-card stat-info">
+            <div class="stat-content">
+              <div class="stat-label">En cours</div>
+              <div class="stat-value" id="statProcessing">0</div>
+              <div class="stat-trend info"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V3m12 14v-3m-11 4h-2m10 0h2m-5-4v2m8 2v-2M9 7H7m14 10h-2M7 17h10m-10 0h2M9 17H7m14 10h-2M7 7h10m-10 0h2"></path></svg> Traitement</div>
+            </div>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V3m12 14v-3m-11 4h-2m10 0h2m-5-4v2m8 2v-2M9 7H7m14 10h-2M7 17h10m-10 0h2M9 17H7m14 10h-2M7 7h10m-10 0h2"></path></svg></div>
+          </div>
+          <div class="stat-card stat-success">
+            <div class="stat-content">
+              <div class="stat-label">Résolues</div>
+              <div class="stat-value" id="statResolved">0</div>
+              <div class="stat-trend success"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg> Terminé</div>
+            </div>
+            <div class="stat-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+          </div>
+        </div>
+
+        <!-- Charts & Recent -->
+        <div class="grid-two">
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>Répartition par Statut</h2>
+              <span class="badge badge-outline" id="badgeChartStatus">En direct</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="statusChart"></canvas>
+            </div>
+          </div>
+          <div class="card chart-card">
+            <div class="card-header">
+              <h2>Répartition par Priorité</h2>
+              <span class="badge badge-outline">En direct</span>
+            </div>
+            <div class="chart-container">
+              <canvas id="priorityChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="card-header with-actions">
+            <h2>Signalements Récents</h2>
+            <button class="btn btn-sm btn-primary" onclick="app.router('reports')">Voir tout</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr><th>Suivi</th><th>Client</th><th>Service</th><th>Statut</th><th>Priorité</th><th>Action</th></tr>
+              </thead>
+              <tbody id="recentTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== REPORTS VIEW ========== -->
+      <section id="viewReports" class="view hidden">
+        <div class="toolbar">
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="text" id="reportSearch" class="search-input" placeholder="Rechercher suivi, client, mobile, problème...">
+          </div>
+          <div class="filters">
+            <select id="statusFilter" class="filter-select">
+              <option value="">Tous les statuts</option>
+              <option value="received">Reçue</option>
+              <option value="processing">En cours</option>
+              <option value="assigned">Assignée</option>
+              <option value="resolved">Résolue</option>
+            </select>
+            <select id="priorityFilter" class="filter-select">
+              <option value="">Toutes priorités</option>
+              <option value="Haute">Haute</option>
+              <option value="Moyenne">Moyenne</option>
+              <option value="Normale">Normale</option>
+            </select>
+          </div>
+          <div class="bulk-actions hidden" id="bulkActions">
+            <span id="bulkCount">0 sélectionné</span>
+            <select id="bulkStatus" class="filter-select">
+              <option value="">Changer statut...</option>
+              <option value="received">Reçue</option>
+              <option value="processing">En cours</option>
+              <option value="assigned">Assignée</option>
+              <option value="resolved">Résolue</option>
+            </select>
+            <button class="btn btn-sm btn-primary" id="btnBulkApply">Appliquer</button>
+            <button class="btn btn-sm btn-ghost" id="btnBulkCancel">Annuler</button>
+            <button class="btn btn-sm btn-error" id="btnBulkDelete">Supprimer</button>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th width="40"><input type="checkbox" id="selectAll"></th>
+                  <th>Suivi</th>
+                  <th>Client</th>
+                  <th>Mobile</th>
+                  <th>Fixe</th>
+                  <th>Service</th>
+                  <th>Problème</th>
+                  <th>Adresse</th>
+                  <th>Statut</th>
+                  <th>Priorité</th>
+                  <th>Assigné à</th>
+                  <th>Date</th>
+                  <th width="100">Action</th>
+                </tr>
+              </thead>
+              <tbody id="reportsTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination" id="pagination"></div>
+        </div>
+      </section>
+
+      <!-- ========== ASSIGNMENTS VIEW ========== -->
+      <section id="viewAssignments" class="view hidden">
+        <div class="toolbar"><h2>Gestion des assignations</h2></div>
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-header"><h3>Non assignés</h3></div>
+            <div class="list" id="unassignedList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3>En cours par technicien</h3></div>
+            <div class="list" id="assignedList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TECHNICIANS VIEW ========== -->
+      <section id="viewTechnicians" class="view hidden">
+        <div class="toolbar"><h2>Équipe technique</h2></div>
+        <div class="grid-three" id="techniciansGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ========== DETAIL MODAL ========== -->
+  <div class="modal-overlay" id="detailModal" style="display:none;">
+    <div class="modal-backdrop" onclick="app.closeDetailModal()"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>Détail du signalement</h3>
+        <button class="modal-close" onclick="app.closeDetailModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-header">
+          <div class="detail-id-badge">
+            <span class="label">Suivi</span>
+            <span class="value font-mono" id="dId">-</span>
+          </div>
+          <div class="detail-status-badge" id="dStatusContainer">
+            <span id="dStatus" class="badge">-</span>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div><span class="field-label">Client</span><span id="dFullName">-</span></div>
+          <div><span class="field-label">Mobile</span><span id="dMobile">-</span></div>
+          <div><span class="field-label">Téléphone fixe</span><span id="dLandline">-</span></div>
+          <div><span class="field-label">Service</span><span id="dServiceType">-</span></div>
+          <div><span class="field-label">Problème</span><span id="dProblem">-</span></div>
+          <div><span class="field-label">Adresse</span><span id="dAddress">-</span></div>
+          <div><span class="field-label">Wilaya</span><span id="dWilaya">-</span></div>
+          <div><span class="field-label">Commune</span><span id="dCommune">-</span></div>
+          <div><span class="field-label">Priorité</span><span id="dPriority" class="badge">-</span></div>
+          <div><span class="field-label">Assigné à</span><span id="dAssigned">-</span></div>
+          <div><span class="field-label">Créé le</span><span id="dCreatedAt">-</span></div>
+          <div class="full-width"><span class="field-label">Description</span><span id="dDescription">-</span></div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Historique des statuts</h4>
+          <div class="timeline" id="dTimeline"></div>
+        </div>
+
+        <div class="detail-section">
+          <h4>Notes internes</h4>
+          <div class="notes-list" id="dNotes"></div>
+          <div class="note-add">
+            <textarea id="newNote" rows="3" placeholder="Ajouter une note interne..."></textarea>
+            <button class="btn btn-sm btn-primary" onclick="app.addNote()">Ajouter la note</button>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <select id="dStatusSelect" class="filter-select"></select>
+          <button class="btn btn-primary" onclick="app.updateDetailStatus()">Enregistrer le statut</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== TOAST ========== -->
+  <div id="toast" class="toast"></div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

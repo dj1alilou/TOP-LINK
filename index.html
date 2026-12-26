@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PanneLink - Signalez et suivez vos pannes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-content">
+      <div class="satellite-icon">📡</div>
+      <div class="header-info">
+        <div class="header-title">PanneLink</div>
+        <div class="header-subtitle" id="headerSubtitle">Signalez et suivez vos pannes de téléphone fixe et d'Internet.</div>
+      </div>
+      <button class="lang-btn" id="langBtn" aria-label="Changer la langue">العربية</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" id="tabReport" data-tab="report">
+      Signaler
+    </button>
+    <button class="tab" id="tabTrack" data-tab="track">
+      Suivi de ma panne
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- Report Section -->
+    <section id="reportSection" class="section active">
+      <div class="card">
+        <div class="step-header">
+          <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+          </div>
+          <div class="step-number" id="stepNumber">Étape 1 / 5</div>
+        </div>
+
+        <!-- Step 1: Category -->
+        <div class="form-step active" id="step1">
+          <h2 id="step1Title">Quel est le problème ?</h2>
+          <p class="step-hint" id="step1Hint">Sélectionnez la catégorie de votre problème.</p>
+          <div class="options-grid">
+            <label class="option-card" data-category="internet">
+              <input type="radio" name="category" value="internet">
+              
+              <span class="option-label" id="optInternet">Internet</span>
+            </label>
+            <label class="option-card" data-category="phone">
+              <input type="radio" name="category" value="phone">
+              
+              <span class="option-label" id="optPhone">Téléphone fixe</span>
+            </label>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-primary btn-next" id="nextStep1" disabled>Suivant</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Problem Type -->
+        <div class="form-step" id="step2">
+          <h2 id="step2Title">Que se passe-t-il exactement ?</h2>
+          <p class="step-hint" id="step2Hint">Sélectionnez le type de problème.</p>
+          <div class="options-grid" id="problemOptions">
+            <!-- populated by JS -->
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-outline" id="backStep2">Retour</button>
+            <button class="btn btn-primary btn-next" id="nextStep2" disabled>Suivant</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Customer Information -->
+        <div class="form-step" id="step3">
+          <h2 id="step3Title">Vos informations</h2>
+          <p class="step-hint" id="step3Hint">Remplissez les champs ci-dessous.</p>
+          <form id="infoForm">
+            <div class="form-group">
+              <label for="fullName" class="form-label" id="lblFullName">Nom complet</label>
+              <input type="text" id="fullName" class="form-input" placeholder="Ex: Ahmed Benali">
+            </div>
+            <div class="form-group">
+              <label for="mobilePhone" class="form-label" id="lblMobilePhone">Numéro de téléphone mobile</label>
+              <input type="tel" id="mobilePhone" class="form-input" placeholder="Ex: 0652795020">
+            </div>
+            <div class="form-group">
+              <label for="landlinePhone" class="form-label" id="lblLandlinePhone">Numéro de téléphone fixe</label>
+              <input type="tel" id="landlinePhone" class="form-input" placeholder="Ex: 0212345678">
+            </div>
+            <div class="form-group">
+              <label for="wilaya" class="form-label" id="lblWilaya">Wilaya</label>
+              <input type="text" id="wilaya" class="form-input" placeholder="Ex: Alger">
+            </div>
+            <div class="form-group">
+              <label for="commune" class="form-label" id="lblCommune">Commune</label>
+              <input type="text" id="commune" class="form-input" placeholder="Ex: Centre">
+            </div>
+            <div class="form-group">
+              <label for="address" class="form-label" id="lblAddress">Adresse exacte de la panne</label>
+              <textarea id="address" class="form-input" rows="3" placeholder="Rue, immeuble, étage..."></textarea>
+            </div>
+            <div class="form-error" id="infoError" role="alert"></div>
+          </form>
+          <div class="step-actions">
+            <button class="btn btn-outline" id="backStep3" type="button">Retour</button>
+            <button class="btn btn-primary btn-next" id="nextStep3" type="button" disabled>Continuer</button>
+          </div>
+        </div>
+
+        <!-- Step 4: SMS Verification -->
+        <div class="form-step" id="step4">
+          <h2 id="step4Title">Vérification par SMS</h2>
+          <p class="step-hint" id="step4Hint">Un code de vérification a été envoyé au numéro indiqué.</p>
+          <div class="sms-info">
+            <span id="smsPhone">+213 06****20</span>
+          </div>
+          <div class="code-inputs" id="codeInputs">
+            <input type="text" maxlength="1" class="code-input" data-index="0">
+            <input type="text" maxlength="1" class="code-input" data-index="1">
+            <input type="text" maxlength="1" class="code-input" data-index="2">
+            <input type="text" maxlength="1" class="code-input" data-index="3">
+          </div>
+          <div class="form-error" id="smsError" role="alert"></div>
+          <div class="sms-actions">
+            <button class="btn btn-link" id="resendCode">Renvoyer le code</button>
+            <span class="sms-timer" id="smsTimer">00:59</span>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-outline" id="backStep4">Retour</button>
+            <button class="btn btn-primary btn-next" id="nextStep4" disabled>Vérifier</button>
+          </div>
+        </div>
+
+        <!-- Step 5: Problem Description -->
+        <div class="form-step" id="step5">
+          <h2 id="step5Title">Décrivez la panne (facultatif)</h2>
+          <p class="step-hint" id="step5Hint">Ajoutez des détails supplémentaires si nécessaire.</p>
+          <div class="form-group">
+            <label for="problemDescription" class="form-label" id="lblDescription">Description de la panne</label>
+            <textarea id="problemDescription" class="form-input" rows="5" placeholder="Décrivez le problème en détail..."></textarea>
+          </div>
+          <div class="step-actions">
+            <button class="btn btn-outline" id="backStep5">Retour</button>
+            <button class="btn btn-primary btn-submit" id="submitReport">Envoyer le signalement</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Section -->
+    <section id="successSection" class="section hidden">
+      <div class="card success-card">
+        <div class="success-icon">✅</div>
+        <h2 id="successTitle">Signalement reçu</h2>
+        <p id="successTrackingLabel">Votre numéro de suivi</p>
+        <div class="tracking-number" id="trackingNumber">AT-2026-0000</div>
+        <p id="successFixedPhone" class="success-fixed-phone"></p>
+        <p id="successMessage">Un technicien vous contactera très bientôt.</p>
+        <div class="success-actions">
+          <button class="btn btn-outline" id="btnNewReport">Nouveau signalement</button>
+          <button class="btn btn-primary" id="btnTrackReport">Suivre ma panne</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tracking Section -->
+    <section id="trackSection" class="section hidden">
+      <!-- Page 1: Tracking Search -->
+      <div id="trackSearchView" class="track-view active">
+        <div class="card">
+          <div class="track-header">
+            <h2 id="trackTitle">Suivre une panne</h2>
+          </div>
+          <form id="trackForm">
+            <div class="form-group">
+              <label for="trackNumber" class="form-label" id="lblTrackNumber">Numéro de suivi</label>
+              <input type="text" id="trackNumber" class="form-input" placeholder="AT-2026-4040">
+            </div>
+            <div class="form-group">
+              <label for="trackMobile" class="form-label" id="lblTrackMobile">Mobile</label>
+              <input type="tel" id="trackMobile" class="form-input" placeholder="0652795020">
+            </div>
+            <div class="form-error" id="trackError" role="alert"></div>
+            <button class="btn btn-primary btn-block" id="btnSearch" type="button">Rechercher</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Page 2: Tracking Details -->
+      <div id="trackDetailsView" class="track-view hidden">
+        <div class="card">
+          <div class="details-header">
+            <h2 id="detailsTitle">Détails du signalement</h2>
+            <button class="btn btn-outline btn-back-search" id="btnBackToSearch">Retour à la recherche</button>
+          </div>
+          <div class="tracking-number-display" id="trackingNumberDisplay">AT-2026-0000</div>
+
+          <div class="details-list">
+            <div class="detail-row">
+              <span class="detail-label" id="lblStatus">Statut</span>
+              <span class="detail-value status-badge" id="valStatus">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblService">Type de service</span>
+              <span class="detail-value" id="valService">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblLandline">Numéro de téléphone fixe</span>
+              <span class="detail-value" id="valLandline">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblProblem">Problème / Catégorie</span>
+              <span class="detail-value" id="valProblem">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblDetailAddress">Adresse de la panne</span>
+              <span class="detail-value" id="valAddress">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblDetailDescription">Description supplémentaire</span>
+              <span class="detail-value" id="valDescription">-</span>
+            </div>
+            <div class="detail-divider"></div>
+            <div class="detail-row">
+              <span class="detail-label" id="lblPriority">Priorité</span>
+              <span class="detail-value priority-badge" id="valPriority">-</span>
+            </div>
+          </div>
+
+          <div class="timeline-section">
+            <h3 id="timelineTitle">Historique</h3>
+            <div class="timeline" id="timelineDetails">
+              <!-- timeline items -->
+             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
