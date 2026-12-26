@@ -689,7 +689,6 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('tabTrack')?.click();
         }
         nav.classList.remove('open');
-        // update active state
         nav.querySelectorAll('a').forEach(l => l.classList.toggle('active', l.dataset.nav === target));
       });
     });
