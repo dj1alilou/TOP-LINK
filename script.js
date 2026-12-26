@@ -541,7 +541,7 @@ function toggleLanguage() {
 }
 
 function updateLanguage() {
-  document.getElementById('headerSubtitle').textContent = t('headerSubtitle');
+  document.getElementById('headerSubtitle')?.textContent = t('headerSubtitle');
   langBtn.textContent = currentLang === 'ar' ? 'Français' : 'العربية';
   tabReport.textContent = t('tabReport');
   tabTrack.textContent = t('tabTrack');
