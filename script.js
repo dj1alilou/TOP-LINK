@@ -608,13 +608,15 @@ function t(key) {
 
 function renderTrackResult(report) {
   trackingNumberDisplay.textContent = report.id;
-  document.getElementById('valStatus').textContent = t(report.status);
+  const statusInfo = statuses.find(s => s.key === report.status);
+  document.getElementById('valStatus').textContent = statusInfo ? t(statusInfo.labelKey) : report.status;
   document.getElementById('valService').textContent = report.serviceType;
-  document.getElementById('valLandline').textContent = report.fixedPhone || '—';
+  document.getElementById('valLandline').textContent = report.landline || '—';
   document.getElementById('valProblem').textContent = report.problem;
   document.getElementById('valAddress').textContent = report.address;
   document.getElementById('valDescription').textContent = report.description || '—';
-  document.getElementById('valPriority').textContent = t(report.priority.toLowerCase());
+  const priorityMap = { Haute: 'priorityHigh', Moyenne: 'priorityMedium', Normale: 'priorityLow' };
+  document.getElementById('valPriority').textContent = t(priorityMap[report.priority] || report.priority);
 
   const statusEl = document.getElementById('valStatus');
   statusEl.className = 'detail-value status-badge';
@@ -671,4 +673,26 @@ function showTrackError(msg) {
   trackError.style.display = 'block';
 }
 
-document.addEventListener('DOMContentLoaded', init);
+// Navbar mobile toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const toggle = document.getElementById('navbarToggle');
+  const nav = document.getElementById('navbarNav');
+  if (toggle && nav) {
+    toggle.addEventListener('click', () => nav.classList.toggle('open'));
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = a.dataset.nav;
+        if (target === 'report') {
+          document.getElementById('tabReport')?.click();
+        } else if (target === 'track') {
+          document.getElementById('tabTrack')?.click();
+        }
+        nav.classList.remove('open');
+        // update active state
+        nav.querySelectorAll('a').forEach(l => l.classList.toggle('active', l.dataset.nav === target));
+      });
+    });
+  }
+  init();
+});
